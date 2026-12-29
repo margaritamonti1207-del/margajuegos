@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/matias/Downloads/arcadehub_10_en_1.html -->
+<html lang="es" class="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ArcadeHub 10 en 1 — Neón Arcade</title>
+  <script src="./index_files/saved_resource"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070914;
+      --card-bg: rgba(16, 22, 46, 0.78);
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff2e93;
+      --neon-purple: #a855f7;
+      --neon-green: #22c55e;
+      --neon-amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 245, 255, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(255, 46, 147, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.10), transparent 45%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-display { font-family: 'Orbitron', sans-serif; }
+
+    .glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .neon-border-cyan { border-color: rgba(0, 245, 255, 0.45); box-shadow: 0 0 20px rgba(0, 245, 255, 0.15); }
+    .neon-border-pink { border-color: rgba(255, 46, 147, 0.45); box-shadow: 0 0 20px rgba(255, 46, 147, 0.15); }
+    .neon-text-cyan { text-shadow: 0 0 12px rgba(0, 245, 255, 0.65); }
+    .neon-text-pink { text-shadow: 0 0 12px rgba(255, 46, 147, 0.65); }
+
+    .game-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 245, 255, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 245, 255, 0.18);
+    }
+
+    .btn-neon {
+      transition: transform 0.12s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-neon:active { transform: scale(0.96); }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.28s ease forwards; }
+
+    @keyframes dropDisc {
+      0% { transform: translateY(-220px); opacity: 0.7; }
+      70% { transform: translateY(6px); }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .disc-drop { animation: dropDisc 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 245, 255, 0.35); }
+      50% { box-shadow: 0 0 26px rgba(0, 245, 255, 0.75); }
+    }
+    .pulse-cyan { animation: pulseGlow 1.8s infinite; }
+
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070914; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-3\.5{left:0.875rem}.top-0{top:0px}.top-1\/2{top:50%}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mr-1{margin-right:0.25rem}.mt-6{margin-top:1.5rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-12{height:3rem}.min-h-\[420px\]{min-height:420px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-full{width:100%}.w-12{width:3rem}.min-w-\[70px\]{min-width:70px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-\[90px\]{max-width:90px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cyan-400\/30{border-color:rgb(34 211 238 / 0.3)}.border-cyan-400\/50{border-color:rgb(34 211 238 / 0.5)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-pink-500\/30{border-color:rgb(236 72 153 / 0.3)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-600\/80{border-color:rgb(71 85 105 / 0.8)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/60{border-color:rgb(51 65 85 / 0.6)}.border-slate-700\/70{border-color:rgb(51 65 85 / 0.7)}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.border-cyan-400\/40{border-color:rgb(34 211 238 / 0.4)}.border-pink-400{--tw-border-opacity:1;border-color:rgb(244 114 182 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-transparent{background-color:transparent}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/15{background-color:rgb(6 182 212 / 0.15)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-pink-500\/25{background-color:rgb(236 72 153 / 0.25)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-cyan-300{--tw-gradient-from:#67e8f9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(103 232 249 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 211 238 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/20{--tw-gradient-from:rgb(6 182 212 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500\/25{--tw-gradient-from:rgb(245 158 11 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-500\/25{--tw-gradient-from:rgb(6 182 212 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500\/25{--tw-gradient-from:rgb(16 185 129 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-500\/25{--tw-gradient-from:rgb(99 102 241 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pink-500\/25{--tw-gradient-from:rgb(236 72 153 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 72 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-500\/25{--tw-gradient-from:rgb(239 68 68 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 68 68 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-500\/25{--tw-gradient-from:rgb(244 63 94 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500\/25{--tw-gradient-from:rgb(14 165 233 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-violet-500\/25{--tw-gradient-from:rgb(139 92 246 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(139 92 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-400\/25{--tw-gradient-from:rgb(250 204 21 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(250 204 21 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-purple-500{--tw-gradient-to:rgb(168 85 247 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #a855f7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-pink-400{--tw-gradient-to:#f472b6 var(--tw-gradient-to-position)}.to-pink-500{--tw-gradient-to:#ec4899 var(--tw-gradient-to-position)}.to-pink-500\/20{--tw-gradient-to:rgb(236 72 153 / 0.2) var(--tw-gradient-to-position)}.to-amber-500\/25{--tw-gradient-to:rgb(245 158 11 / 0.25) var(--tw-gradient-to-position)}.to-blue-500\/25{--tw-gradient-to:rgb(59 130 246 / 0.25) var(--tw-gradient-to-position)}.to-blue-600\/25{--tw-gradient-to:rgb(37 99 235 / 0.25) var(--tw-gradient-to-position)}.to-cyan-500\/25{--tw-gradient-to:rgb(6 182 212 / 0.25) var(--tw-gradient-to-position)}.to-fuchsia-500\/25{--tw-gradient-to:rgb(217 70 239 / 0.25) var(--tw-gradient-to-position)}.to-pink-500\/25{--tw-gradient-to:rgb(236 72 153 / 0.25) var(--tw-gradient-to-position)}.to-purple-500\/25{--tw-gradient-to:rgb(168 85 247 / 0.25) var(--tw-gradient-to-position)}.to-red-500\/25{--tw-gradient-to:rgb(239 68 68 / 0.25) var(--tw-gradient-to-position)}.to-slate-500\/25{--tw-gradient-to:rgb(100 116 139 / 0.25) var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:0.25rem}.pl-10{padding-left:2.5rem}.pr-4{padding-right:1rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-cyan-400\/90{color:rgb(34 211 238 / 0.9)}.text-pink-400{--tw-text-opacity:1;color:rgb(244 114 182 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-pink-200{--tw-text-opacity:1;color:rgb(251 207 232 / var(--tw-text-opacity, 1))}.text-slate-300\/90{color:rgb(203 213 225 / 0.9)}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-cyan-500\/20{--tw-shadow-color:rgb(6 182 212 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-500\/25{--tw-shadow-color:rgb(6 182 212 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-cyan-500\/15{--tw-shadow-color:rgb(6 182 212 / 0.15);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-cyan-500\/30 *::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200 *::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.selection\:bg-cyan-500\/30::selection{background-color:rgb(6 182 212 / 0.3)}.selection\:text-cyan-200::selection{--tw-text-opacity:1;color:rgb(165 243 252 / var(--tw-text-opacity, 1))}.hover\:border-cyan-400\/60:hover{border-color:rgb(34 211 238 / 0.6)}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:from-cyan-500\/30:hover{--tw-gradient-from:rgb(6 182 212 / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 182 212 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-pink-500\/30:hover{--tw-gradient-to:rgb(236 72 153 / 0.3) var(--tw-gradient-to-position)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-cyan-400:focus{--tw-border-opacity:1;border-color:rgb(34 211 238 / var(--tw-border-opacity, 1))}.focus\:border-cyan-400\/70:focus{border-color:rgb(34 211 238 / 0.7)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:w-auto{width:auto}.lg\:min-w-\[360px\]{min-width:360px}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Barra superior global -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <span class="font-display font-black text-slate-950 text-lg">A</span>
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-base sm:text-xl tracking-wider bg-gradient-to-r from-cyan-300 via-white to-pink-400 bg-clip-text text-transparent">
+            ArcadeHub <span class="text-xs sm:text-sm font-bold text-cyan-400/90">10 en 1</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Solo • vs Robot • 2 Jugadores Local</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="muteBtn" onclick="toggleMute()" class="btn-neon px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-cyan-400/60 text-xs sm:text-sm font-semibold flex items-center gap-2" title="Activar/Silenciar sonido">
+          <span id="muteIcon">🔊</span>
+          <span class="hidden sm:inline" id="muteLabel">Sonido</span>
+        </button>
+        <button id="homeHeaderBtn" onclick="goHome()" class="hidden btn-neon px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500/20 to-pink-500/20 border border-cyan-400/50 text-cyan-200 text-xs sm:text-sm font-bold hover:from-cyan-500/30 hover:to-pink-500/30">
+          ← Volver al Hub
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VISTA HUB ==================== -->
+    <section id="hubView" class="animate-fade space-y-6">
+      <!-- Hero / Panel de control global -->
+      <div class="glass rounded-3xl p-5 sm:p-7 border border-slate-700/60 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              10 juegos clásicos y de duelo instantáneos
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+              Elegí tu desafío y <span class="text-cyan-400 neon-text-cyan">jugá como quieras</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300">
+              Competí contra vos mismo, desafiá al Robot con 3 niveles de dificultad o compartí teclado/pantalla en modo 2 Jugadores Local.
+            </p>
+          </div>
+
+          <!-- Nombres editables -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[360px]">
+            <div class="bg-slate-950/60 border border-cyan-500/30 rounded-2xl p-3">
+              <label for="p1NameInput" class="block text-[11px] font-bold uppercase tracking-wider text-cyan-400 mb-1">Jugador 1</label>
+              <input id="p1NameInput" type="text" maxlength="16" placeholder="Jugador 1" class="w-full bg-transparent text-white font-semibold text-sm focus:outline-none placeholder-slate-500" oninput="updatePlayerNames()">
+            </div>
+            <div class="bg-slate-950/60 border border-pink-500/30 rounded-2xl p-3">
+              <label for="p2NameInput" class="block text-[11px] font-bold uppercase tracking-wider text-pink-400 mb-1">Jugador 2</label>
+              <input id="p2NameInput" type="text" maxlength="16" placeholder="Jugador 2" class="w-full bg-transparent text-white font-semibold text-sm focus:outline-none placeholder-slate-500" oninput="updatePlayerNames()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector Global de Modo + Dificultad -->
+        <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Modo global:</span>
+            <button data-mode="solo" onclick="setGlobalMode('solo')" class="mode-pill btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-slate-900/70 border-slate-700 text-slate-300 hover:border-slate-500">
+              🎯 Solo
+            </button>
+            <button data-mode="bot" onclick="setGlobalMode('bot')" class="mode-pill btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-gradient-to-r from-cyan-500/25 to-blue-500/25 border-cyan-400 text-cyan-200 shadow-lg shadow-cyan-500/15">
+              🤖 vs Robot
+            </button>
+            <button data-mode="pvp" onclick="setGlobalMode('pvp')" class="mode-pill btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-slate-900/70 border-slate-700 text-slate-300 hover:border-slate-500">
+              👥 2 Jugadores
+            </button>
+          </div>
+
+          <div id="globalDiffWrap" class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">IA:</span>
+            <button data-diff="easy" onclick="setGlobalDifficulty('easy')" class="diff-pill btn-neon px-3 py-1.5 rounded-lg text-xs font-bold border bg-slate-900/70 border-slate-700 text-slate-400 hover:text-slate-200">Fácil</button>
+            <button data-diff="normal" onclick="setGlobalDifficulty('normal')" class="diff-pill btn-neon px-3 py-1.5 rounded-lg text-xs font-bold border bg-pink-500/25 border-pink-400 text-pink-200">Normal</button>
+            <button data-diff="hard" onclick="setGlobalDifficulty('hard')" class="diff-pill btn-neon px-3 py-1.5 rounded-lg text-xs font-bold border bg-slate-900/70 border-slate-700 text-slate-400 hover:text-slate-200">Difícil</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador y Filtros -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input id="searchInput" type="text" placeholder="Buscar juego (ej. Snake, Pong, Ta-Te-Ti)..." oninput="renderHubGrid()" class="w-full pl-10 pr-4 py-2.5 rounded-2xl glass text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/70">
+        </div>
+
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-1"><button onclick="setCategory('Todos')" class="btn-neon whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border bg-cyan-500/20 border-cyan-400 text-cyan-200">Todos</button><button onclick="setCategory('Estrategia')" class="btn-neon whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border glass text-slate-300 border-slate-700/80 hover:border-slate-500">Estrategia</button><button onclick="setCategory('Reflejos')" class="btn-neon whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border glass text-slate-300 border-slate-700/80 hover:border-slate-500">Reflejos</button><button onclick="setCategory('Clásicos')" class="btn-neon whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border glass text-slate-300 border-slate-700/80 hover:border-slate-500">Clásicos</button><button onclick="setCategory('Lógica')" class="btn-neon whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border glass text-slate-300 border-slate-700/80 hover:border-slate-500">Lógica</button></div>
+      </div>
+
+      <!-- Grilla de los 10 juegos -->
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          <article onclick="openGame('tictactoe')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-blue-600/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  ❌
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Estrategia</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Ta-Te-Ti</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Tres en línea clásico con IA Minimax en Difícil.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('connect4')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/25 to-amber-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  🔴
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Estrategia</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Conecta 4</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Tablero 7×6 con caída animada e IA táctica.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('snake')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-cyan-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  🐍
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Clásicos</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Snake Neón</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Comé, crecé y competí por el control de la arena.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('pong')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/25 to-fuchsia-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  🏓
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Clásicos</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Pong Cyber</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Duelo de paletas fluidas con física dinámica.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('rps')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/25 to-pink-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  ✂️
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Lógica</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Piedra, Papel o Tijera</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Al mejor de 3 o 5 con modo secreto en 2J.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('memory')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-cyan-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  🧠
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Lógica</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Memoria Neón</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Encontrá parejas; el robot memoriza cartas.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('guess')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/25 to-purple-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  🔢
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Lógica</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Adivina el Número</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Pistas de alto/bajo o duelo con número secreto.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('checkers')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500/25 to-slate-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  ♟️
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Estrategia</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Damas Clásicas</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Tablero 8×8 con capturas, coronación e IA.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('reaction')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-400/25 to-red-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  ⚡
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Reflejos</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Reacción Rápida</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Esperá el verde y demostrá quién reacciona antes.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article onclick="openGame('clickrace')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500/25 to-cyan-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  🏁
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">Reflejos</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">Carrera de Clics</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">Duelo frenético de velocidad hasta la meta.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">Sin récord</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+    </section>
+
+    <!-- ==================== VISTA JUEGO ACTIVO ==================== -->
+    <section id="gameView" class="hidden animate-fade space-y-4">
+      <!-- Barra de control superior del juego -->
+      <div class="glass rounded-2xl p-3 sm:p-4 border border-slate-700/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="activeGameIcon" class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl bg-slate-900/90 border border-slate-700/80"></div>
+          <div>
+            <h2 id="activeGameTitle" class="font-display text-lg sm:text-xl font-extrabold text-white"></h2>
+            <p id="activeGameTurn" class="text-xs sm:text-sm font-semibold text-cyan-300"></p>
+          </div>
+        </div>
+
+        <!-- Marcador en vivo -->
+        <div id="scoreboard" class="flex items-center justify-center gap-2 sm:gap-4 bg-slate-950/70 border border-slate-800 rounded-2xl px-4 py-2">
+          <div class="text-center min-w-[70px]">
+            <div id="sbP1Name" class="text-[11px] font-bold text-cyan-400 truncate max-w-[90px]">J1</div>
+            <div id="sbP1Score" class="font-display text-xl font-black text-white">0</div>
+          </div>
+          <div class="text-slate-600 font-display font-bold text-sm">VS</div>
+          <div class="text-center min-w-[70px]">
+            <div id="sbP2Name" class="text-[11px] font-bold text-pink-400 truncate max-w-[90px]">Robot</div>
+            <div id="sbP2Score" class="font-display text-xl font-black text-white">0</div>
+          </div>
+        </div>
+
+        <!-- Selector rápido de modo dentro del juego -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-950/80 rounded-xl p-1 border border-slate-800">
+            <button data-qmode="solo" onclick="switchModeInGame('solo')" class="qmode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">Solo</button>
+            <button data-qmode="bot" onclick="switchModeInGame('bot')" class="qmode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-cyan-500 text-slate-950">Robot</button>
+            <button data-qmode="pvp" onclick="switchModeInGame('pvp')" class="qmode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">2J</button>
+          </div>
+          <select id="inGameDiff" onchange="switchDiffInGame(this.value)" class="bg-slate-950/90 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-200 focus:outline-none focus:border-cyan-400">
+            <option value="easy">IA Fácil</option>
+            <option value="normal">IA Normal</option>
+            <option value="hard">IA Difícil</option>
+          </select>
+          <button onclick="restartCurrentGame()" class="btn-neon px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-xs font-bold text-white">
+            ↻ Reiniciar
+          </button>
+        </div>
+      </div>
+
+      <!-- Arena del juego -->
+      <div id="gameContainer" class="glass rounded-3xl p-3 sm:p-6 border border-slate-700/70 min-h-[420px] flex flex-col items-center justify-center relative overflow-hidden">
+        <!-- Se inyecta dinámicamente cada juego -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Resultado / Victoria / Empate -->
+  <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass neon-border-cyan rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-5 animate-fade">
+      <div id="modalEmoji" class="text-5xl">🏆</div>
+      <div class="space-y-1">
+        <h3 id="modalTitle" class="font-display text-2xl font-extrabold text-white">¡Victoria!</h3>
+        <p id="modalSubtitle" class="text-sm text-slate-300"></p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="closeModalAndRestart()" class="btn-neon flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25">
+          ↻ Revancha
+        </button>
+        <button onclick="closeModalAndHome()" class="btn-neon flex-1 py-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold text-sm hover:bg-slate-700">
+          Hub
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ESTADO GLOBAL, PERSISTENCIA (localStorage) Y AUDIO (Web Audio API)
+       ===================================================================== */
+    const STORAGE_KEY = 'arcadehub_10en1_v1';
+
+    const state = {
+      mode: 'bot',        // 'solo' | 'bot' | 'pvp'
+      difficulty: 'normal', // 'easy' | 'normal' | 'hard'
+      p1Name: 'Jugador 1',
+      p2Name: 'Jugador 2',
+      category: 'Todos',
+      muted: false,
+      records: {},        // { gameId: string | number }
+      activeGameId: null,
+      scores: { p1: 0, p2: 0 },
+      cleanupFn: null,    // función para limpiar listeners/intervalos/RAF al salir
+      restartFn: null     // función para reiniciar el juego actual
+    };
+
+    const CATEGORIES = ['Todos', 'Estrategia', 'Reflejos', 'Clásicos', 'Lógica'];
+
+    const GAMES = [
+      { id: 'tictactoe', title: 'Ta-Te-Ti', category: 'Estrategia', icon: '❌', color: 'from-cyan-500/25 to-blue-600/25', desc: 'Tres en línea clásico con IA Minimax en Difícil.' },
+      { id: 'connect4', title: 'Conecta 4', category: 'Estrategia', icon: '🔴', color: 'from-rose-500/25 to-amber-500/25', desc: 'Tablero 7×6 con caída animada e IA táctica.' },
+      { id: 'snake', title: 'Snake Neón', category: 'Clásicos', icon: '🐍', color: 'from-emerald-500/25 to-cyan-500/25', desc: 'Comé, crecé y competí por el control de la arena.' },
+      { id: 'pong', title: 'Pong Cyber', category: 'Clásicos', icon: '🏓', color: 'from-violet-500/25 to-fuchsia-500/25', desc: 'Duelo de paletas fluidas con física dinámica.' },
+      { id: 'rps', title: 'Piedra, Papel o Tijera', category: 'Lógica', icon: '✂️', color: 'from-amber-500/25 to-pink-500/25', desc: 'Al mejor de 3 o 5 con modo secreto en 2J.' },
+      { id: 'memory', title: 'Memoria Neón', category: 'Lógica', icon: '🧠', color: 'from-indigo-500/25 to-cyan-500/25', desc: 'Encontrá parejas; el robot memoriza cartas.' },
+      { id: 'guess', title: 'Adivina el Número', category: 'Lógica', icon: '🔢', color: 'from-sky-500/25 to-purple-500/25', desc: 'Pistas de alto/bajo o duelo con número secreto.' },
+      { id: 'checkers', title: 'Damas Clásicas', category: 'Estrategia', icon: '♟️', color: 'from-red-500/25 to-slate-500/25', desc: 'Tablero 8×8 con capturas, coronación e IA.' },
+      { id: 'reaction', title: 'Reacción Rápida', category: 'Reflejos', icon: '⚡', color: 'from-yellow-400/25 to-red-500/25', desc: 'Esperá el verde y demostrá quién reacciona antes.' },
+      { id: 'clickrace', title: 'Carrera de Clics', category: 'Reflejos', icon: '🏁', color: 'from-pink-500/25 to-cyan-500/25', desc: 'Duelo frenético de velocidad hasta la meta.' }
+    ];
+
+    // Cargar estado desde localStorage
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.p1Name) state.p1Name = data.p1Name;
+        if (data.p2Name) state.p2Name = data.p2Name;
+        if (data.mode) state.mode = data.mode;
+        if (data.difficulty) state.difficulty = data.difficulty;
+        if (typeof data.muted === 'boolean') state.muted = data.muted;
+        if (data.records && typeof data.records === 'object') state.records = data.records;
+      } catch (e) {
+        console.warn('No se pudo leer localStorage:', e);
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          p1Name: state.p1Name,
+          p2Name: state.p2Name,
+          mode: state.mode,
+          difficulty: state.difficulty,
+          muted: state.muted,
+          records: state.records
+        }));
+      } catch (e) {}
+    }
+
+    function saveRecord(gameId, label) {
+      state.records[gameId] = label;
+      saveStorage();
+    }
+
+    // Audio sintetizado con Web Audio API
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (state.muted) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq = 440, duration = 0.08, type = 'sine', vol = 0.08, slideTo = null) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(520, 0.05, 'triangle', 0.06, 680),
+      move: () => playTone(320, 0.06, 'sine', 0.06, 420),
+      score: () => { playTone(523, 0.08, 'triangle', 0.08); setTimeout(() => playTone(659, 0.12, 'triangle', 0.08), 80); },
+      win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), i * 95)); },
+      lose: () => { [330, 277, 220].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'sawtooth', 0.05), i * 110)); },
+      draw: () => { playTone(400, 0.12, 'sine', 0.07); setTimeout(() => playTone(400, 0.15, 'sine', 0.07), 130); },
+      hit: () => playTone(200, 0.05, 'square', 0.05, 110),
+      go: () => playTone(880, 0.22, 'sawtooth', 0.08, 1200)
+    };
+
+    function toggleMute() {
+      state.muted = !state.muted;
+      saveStorage();
+      updateMuteUI();
+      if (!state.muted) sfx.click();
+    }
+
+    function updateMuteUI() {
+      document.getElementById('muteIcon').textContent = state.muted ? '🔇' : '🔊';
+      document.getElementById('muteLabel').textContent = state.muted ? 'Silenciado' : 'Sonido';
+    }
+
+    /* =====================================================================
+       UI DEL HUB Y NAVEGACIÓN
+       ===================================================================== */
+    function getOpponentLabel() {
+      if (state.mode === 'solo') return 'Solo';
+      if (state.mode === 'bot') return `Robot (${state.difficulty === 'easy' ? 'Fácil' : state.difficulty === 'normal' ? 'Normal' : 'Difícil'})`;
+      return state.p2Name || 'Jugador 2';
+    }
+
+    function updatePlayerNames() {
+      state.p1Name = document.getElementById('p1NameInput').value.trim() || 'Jugador 1';
+      state.p2Name = document.getElementById('p2NameInput').value.trim() || 'Jugador 2';
+      saveStorage();
+      updateScoreboardUI();
+    }
+
+    function setGlobalMode(mode) {
+      sfx.click();
+      state.mode = mode;
+      saveStorage();
+      syncModeButtons();
+    }
+
+    function setGlobalDifficulty(diff) {
+      sfx.click();
+      state.difficulty = diff;
+      saveStorage();
+      syncModeButtons();
+    }
+
+    function syncModeButtons() {
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = `mode-pill btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${
+          active
+            ? 'bg-gradient-to-r from-cyan-500/25 to-blue-500/25 border-cyan-400 text-cyan-200 shadow-lg shadow-cyan-500/15'
+            : 'bg-slate-900/70 border-slate-700 text-slate-300 hover:border-slate-500'
+        }`;
+      });
+
+      document.getElementById('globalDiffWrap').classList.toggle('opacity-40', state.mode !== 'bot');
+      document.querySelectorAll('.diff-pill').forEach(btn => {
+        const active = btn.dataset.diff === state.difficulty;
+        btn.className = `diff-pill btn-neon px-3 py-1.5 rounded-lg text-xs font-bold border ${
+          active
+            ? 'bg-pink-500/25 border-pink-400 text-pink-200'
+            : 'bg-slate-900/70 border-slate-700 text-slate-400 hover:text-slate-200'
+        }`;
+      });
+
+      document.querySelectorAll('.qmode-btn').forEach(btn => {
+        const active = btn.dataset.qmode === state.mode;
+        btn.className = `qmode-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+          active ? 'bg-cyan-500 text-slate-950' : 'text-slate-300 hover:text-white'
+        }`;
+      });
+
+      const inDiff = document.getElementById('inGameDiff');
+      if (inDiff) {
+        inDiff.value = state.difficulty;
+        inDiff.classList.toggle('hidden', state.mode !== 'bot');
+      }
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById('categoryFilters');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button onclick="setCategory('${cat}')" class="btn-neon whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border ${
+          active
+            ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+            : 'glass text-slate-300 border-slate-700/80 hover:border-slate-500'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      sfx.click();
+      state.category = cat;
+      renderCategories();
+      renderHubGrid();
+    }
+
+    function renderHubGrid() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('gamesGrid');
+      const filtered = GAMES.filter(g => {
+        const matchCat = state.category === 'Todos' || g.category === state.category;
+        const matchQ = !q || g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q) || g.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-10 text-center text-slate-400">No se encontraron juegos para "${q}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => {
+        const rec = state.records[g.id] || 'Sin récord';
+        return `
+          <article onclick="openGame('${g.id}')" class="game-card glass rounded-2xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 border border-slate-700/60">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${g.color} border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+                  ${g.icon}
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 border border-slate-700 text-slate-300">${g.category}</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-white">${g.title}</h3>
+                <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">${g.desc}</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Récord</span>
+                <span class="font-bold text-cyan-300">${rec}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">Solo • Robot • 2J</span>
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold">Jugar →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateScoreboardUI() {
+      document.getElementById('sbP1Name').textContent = state.p1Name;
+      document.getElementById('sbP2Name').textContent = state.mode === 'solo' ? 'Meta' : state.mode === 'bot' ? 'Robot' : state.p2Name;
+      document.getElementById('sbP1Score').textContent = state.scores.p1;
+      document.getElementById('sbP2Score').textContent = state.scores.p2;
+    }
+
+    function setTurnText(text) {
+      document.getElementById('activeGameTurn').textContent = text;
+    }
+
+    function addScore(who, pts = 1) {
+      if (who === 'p1') state.scores.p1 += pts;
+      if (who === 'p2') state.scores.p2 += pts;
+      updateScoreboardUI();
+    }
+
+    function cleanupActiveGame() {
+      if (typeof state.cleanupFn === 'function') {
+        try { state.cleanupFn(); } catch (e) {}
+      }
+      state.cleanupFn = null;
+      state.restartFn = null;
+    }
+
+    function openGame(gameId) {
+      sfx.click();
+      cleanupActiveGame();
+      state.activeGameId = gameId;
+      state.scores = { p1: 0, p2: 0 };
+
+      const meta = GAMES.find(g => g.id === gameId);
+      document.getElementById('activeGameIcon').textContent = meta.icon;
+      document.getElementById('activeGameTitle').textContent = meta.title;
+      document.getElementById('hubView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+      document.getElementById('homeHeaderBtn').classList.remove('hidden');
+
+      syncModeButtons();
+      updateScoreboardUI();
+      launchGame(gameId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      sfx.click();
+      closeModal();
+      cleanupActiveGame();
+      state.activeGameId = null;
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('homeHeaderBtn').classList.add('hidden');
+      document.getElementById('hubView').classList.remove('hidden');
+      renderHubGrid();
+    }
+
+    function switchModeInGame(mode) {
+      if (state.mode === mode) return;
+      state.mode = mode;
+      saveStorage();
+      state.scores = { p1: 0, p2: 0 };
+      syncModeButtons();
+      updateScoreboardUI();
+      restartCurrentGame();
+    }
+
+    function switchDiffInGame(diff) {
+      state.difficulty = diff;
+      saveStorage();
+      syncModeButtons();
+      restartCurrentGame();
+    }
+
+    function restartCurrentGame() {
+      sfx.click();
+      closeModal();
+      if (state.activeGameId) {
+        cleanupActiveGame();
+        launchGame(state.activeGameId);
+      }
+    }
+
+    function showResultModal(emoji, title, subtitle) {
+      document.getElementById('modalEmoji').textContent = emoji;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalSubtitle').textContent = subtitle;
+      document.getElementById('resultModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').classList.add('hidden');
+    }
+
+    function closeModalAndRestart() { closeModal(); restartCurrentGame(); }
+    function closeModalAndHome() { closeModal(); goHome(); }
+
+    function launchGame(id) {
+      const container = document.getElementById('gameContainer');
+      container.innerHTML = '';
+      switch (id) {
+        case 'tictactoe': initTicTacToe(container); break;
+        case 'connect4': initConnect4(container); break;
+        case 'snake': initSnake(container); break;
+        case 'pong': initPong(container); break;
+        case 'rps': initRPS(container); break;
+        case 'memory': initMemory(container); break;
+        case 'guess': initGuess(container); break;
+        case 'checkers': initCheckers(container); break;
+        case 'reaction': initReaction(container); break;
+        case 'clickrace': initClickRace(container); break;
+      }
+    }
+
+    /* =====================================================================
+       1. TA-TE-TI (TIC-TAC-TOE) con Minimax en Difícil
+       ===================================================================== */
+    function initTicTacToe(container) {
+      let board = Array(9).fill(null);
+      let turn = 'X';
+      let over = false;
+      let botTimer = null;
+
+      container.innerHTML = `
+        <div class="w-full max-w-sm flex flex-col items-center gap-4">
+          <div id="tttBoard" class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full aspect-square p-3 rounded-2xl bg-slate-950/70 border border-slate-800"></div>
+          <p class="text-xs text-slate-400 text-center">${state.p1Name} juega con <span class="text-cyan-400 font-bold">X</span> • ${state.mode === 'pvp' ? state.p2Name : 'Robot'} juega con <span class="text-pink-400 font-bold">O</span></p>
+        </div>
+      `;
+
+      const boardEl = document.getElementById('tttBoard');
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+      function checkWin(b) {
+        for (const [a, c, d] of wins) {
+          if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+        }
+        return b.includes(null) ? null : 'draw';
+      }
+
+      function minimax(b, isMax) {
+        const res = checkWin(b);
+        if (res === 'O') return 10;
+        if (res === 'X') return -10;
+        if (res === 'draw') return 0;
+        let best = isMax ? -Infinity : Infinity;
+        for (let i = 0; i < 9; i++) {
+          if (!b[i]) {
+            b[i] = isMax ? 'O' : 'X';
+            const val = minimax(b, !isMax);
+            b[i] = null;
+            best = isMax ? Math.max(best, val) : Math.min(best, val);
+          }
+        }
+        return best;
+      }
+
+      function botMove() {
+        if (over) return;
+        const empty = board.map((v, i) => v ? null : i).filter(v => v !== null);
+        if (!empty.length) return;
+        let choice;
+        if (state.difficulty === 'easy') {
+          choice = empty[Math.floor(Math.random() * empty.length)];
+        } else if (state.difficulty === 'normal' && Math.random() < 0.45) {
+          choice = empty[Math.floor(Math.random() * empty.length)];
+        } else {
+          let bestScore = -Infinity;
+          choice = empty[0];
+          for (const i of empty) {
+            board[i] = 'O';
+            const s = minimax(board, false);
+            board[i] = null;
+            if (s > bestScore) { bestScore = s; choice = i; }
+          }
+        }
+        makeMove(choice);
+      }
+
+      function makeMove(idx) {
+        if (over || board[idx]) return;
+        board[idx] = turn;
+        sfx.move();
+        render();
+
+        const res = checkWin(board);
+        if (res) {
+          over = true;
+          if (res === 'draw') {
+            sfx.draw();
+            setTurnText('¡Empate!');
+            showResultModal('🤝', '¡Empate!', 'Nadie logró 3 en línea esta vez.');
+          } else if (res === 'X') {
+            sfx.win();
+            addScore('p1');
+            saveRecord('tictactoe', `${state.scores.p1} victorias`);
+            setTurnText(`¡Ganó ${state.p1Name}!`);
+            showResultModal('🏆', `¡Ganó ${state.p1Name}!`, 'Excelente jugada con las X.');
+          } else {
+            sfx.lose();
+            addScore('p2');
+            const name = state.mode === 'pvp' ? state.p2Name : 'Robot';
+            setTurnText(`¡Ganó ${name}!`);
+            showResultModal(state.mode === 'pvp' ? '🏆' : '🤖', `¡Ganó ${name}!`, 'Logró completar 3 en línea.');
+          }
+          return;
+        }
+
+        turn = turn === 'X' ? 'O' : 'X';
+        updateTurn();
+        if (turn === 'O' && state.mode !== 'pvp') {
+          botTimer = setTimeout(botMove, 420);
+        }
+      }
+
+      function updateTurn() {
+        const who = turn === 'X' ? state.p1Name : (state.mode === 'pvp' ? state.p2Name : 'Robot');
+        setTurnText(`Turno de: ${who} (${turn})`);
+      }
+
+      function render() {
+        boardEl.innerHTML = board.map((cell, i) => `
+          <button onclick="window.__tttClick(${i})" ${cell || over ? 'disabled' : ''}
+            class="rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-cyan-400/60 flex items-center justify-center font-display text-4xl sm:text-5xl font-black transition ${
+              cell === 'X' ? 'text-cyan-400 neon-text-cyan' : cell === 'O' ? 'text-pink-400 neon-text-pink' : ''
+            }">
+            ${cell || ''}
+          </button>
+        `).join('');
+      }
+
+      window.__tttClick = (i) => {
+        if (turn === 'O' && state.mode !== 'pvp') return;
+        makeMove(i);
+      };
+
+      updateTurn();
+      render();
+      state.cleanupFn = () => { clearTimeout(botTimer); delete window.__tttClick; };
+    }
+
+    /* =====================================================================
+       2. CONECTA 4 (7x6)
+       ===================================================================== */
+    function initConnect4(container) {
+      const ROWS = 6, COLS = 7;
+      let grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+      let turn = 1; // 1 = J1 (cyan), 2 = J2/Bot (pink)
+      let over = false;
+      let botTimer = null;
+
+      container.innerHTML = `
+        <div class="w-full max-w-lg flex flex-col items-center gap-3">
+          <div id="c4Cols" class="grid grid-cols-7 gap-1.5 sm:gap-2 w-full"></div>
+          <div id="c4Board" class="grid grid-cols-7 gap-1.5 sm:gap-2 w-full p-2.5 sm:p-3 rounded-2xl bg-slate-950/90 border border-cyan-500/30 shadow-xl"></div>
+          <p class="text-xs text-slate-400">Tocá una columna para soltar tu ficha</p>
+        </div>
+      `;
+
+      const colsEl = document.getElementById('c4Cols');
+      const boardEl = document.getElementById('c4Board');
+
+      function dropRow(col) {
+        for (let r = ROWS - 1; r >= 0; r--) if (grid[r][col] === 0) return r;
+        return -1;
+      }
+
+      function checkWin4(player) {
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (grid[r][c] !== player) continue;
+            const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+            for (const [dr, dc] of dirs) {
+              let count = 1;
+              for (let k = 1; k < 4; k++) {
+                const nr = r + dr * k, nc = c + dc * k;
+                if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && grid[nr][nc] === player) count++;
+                else break;
+              }
+              if (count >= 4) return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function isFull() { return grid[0].every(v => v !== 0); }
+
+      function botChoose() {
+        const valid = [];
+        for (let c = 0; c < COLS; c++) if (dropRow(c) !== -1) valid.push(c);
+        if (!valid.length) return -1;
+
+        if (state.difficulty !== 'easy') {
+          // Intentar ganar
+          for (const c of valid) {
+            const r = dropRow(c); grid[r][c] = 2;
+            const win = checkWin4(2); grid[r][c] = 0;
+            if (win) return c;
+          }
+          // Bloquear al jugador
+          for (const c of valid) {
+            const r = dropRow(c); grid[r][c] = 1;
+            const win = checkWin4(1); grid[r][c] = 0;
+            if (win) return c;
+          }
+          // Preferir centro en difícil
+          if (state.difficulty === 'hard' && valid.includes(3)) return 3;
+        }
+        return valid[Math.floor(Math.random() * valid.length)];
+      }
+
+      function playCol(col) {
+        if (over) return;
+        const r = dropRow(col);
+        if (r === -1) return;
+        grid[r][col] = turn;
+        sfx.move();
+        render(r, col);
+
+        if (checkWin4(turn)) {
+          over = true;
+          if (turn === 1) {
+            sfx.win(); addScore('p1');
+            saveRecord('connect4', `${state.scores.p1} victorias`);
+            showResultModal('🏆', `¡Ganó ${state.p1Name}!`, '4 fichas en línea.');
+          } else {
+            sfx.lose(); addScore('p2');
+            const name = state.mode === 'pvp' ? state.p2Name : 'Robot';
+            showResultModal(state.mode === 'pvp' ? '🏆' : '🤖', `¡Ganó ${name}!`, 'Conectó 4 en línea.');
+          }
+          return;
+        }
+        if (isFull()) {
+          over = true; sfx.draw();
+          showResultModal('🤝', '¡Empate!', 'El tablero se llenó por completo.');
+          return;
+        }
+        turn = turn === 1 ? 2 : 1;
+        setTurnText(`Turno de: ${turn === 1 ? state.p1Name : (state.mode === 'pvp' ? state.p2Name : 'Robot')}`);
+        if (turn === 2 && state.mode !== 'pvp') {
+          botTimer = setTimeout(() => { const c = botChoose(); if (c !== -1) playCol(c); }, 420);
+        }
+      }
+
+      function render(lastR = -1, lastC = -1) {
+        colsEl.innerHTML = Array.from({ length: COLS }, (_, c) => `
+          <button onclick="window.__c4Col(${c})" class="btn-neon py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold ${turn === 1 ? 'text-cyan-400' : 'text-pink-400'}">▼</button>
+        `).join('');
+
+        let html = '';
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const v = grid[r][c];
+            const isNew = r === lastR && c === lastC;
+            const cls = v === 1
+              ? 'bg-gradient-to-br from-cyan-300 to-blue-600 shadow-lg shadow-cyan-500/40'
+              : v === 2
+                ? 'bg-gradient-to-br from-pink-300 to-rose-600 shadow-lg shadow-pink-500/40'
+                : 'bg-slate-900/90 border border-slate-800';
+            html += `<button onclick="window.__c4Col(${c})" class="aspect-square rounded-full flex items-center justify-center p-0.5 cursor-pointer">
+              <div class="w-full h-full rounded-full ${cls} ${isNew ? 'disc-drop' : ''}"></div>
+            </button>`;
+          }
+        }
+        boardEl.innerHTML = html;
+      }
+
+      window.__c4Col = (c) => {
+        if (turn === 2 && state.mode !== 'pvp') return;
+        playCol(c);
+      };
+
+      setTurnText(`Turno de: ${state.p1Name}`);
+      render();
+      state.cleanupFn = () => { clearTimeout(botTimer); delete window.__c4Col; };
+    }
+
+    /* =====================================================================
+       3. SNAKE NEÓN (Solo / vs Robot / 2 Jugadores)
+       ===================================================================== */
+    function initSnake(container) {
+      const GRID = 20;
+      const isDual = state.mode !== 'solo';
+
+      container.innerHTML = `
+        <div class="w-full max-w-xl flex flex-col items-center gap-3">
+          <canvas id="snakeCanvas" width="440" height="440" class="w-full max-w-[440px] aspect-square rounded-2xl bg-slate-950 border border-cyan-500/40 shadow-2xl"></canvas>
+          <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-300">
+            <span><b class="text-cyan-400">${state.p1Name}:</b> WASD</span>
+            ${state.mode === 'pvp' ? `<span><b class="text-pink-400">${state.p2Name}:</b> Flechas</span>` : ''}
+          </div>
+          <!-- Controles táctiles -->
+          <div class="grid grid-cols-3 gap-2 w-40 sm:hidden">
+            <div></div>
+            <button onclick="window.__snDir(1,0,-1)" class="p-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold">↑</button>
+            <div></div>
+            <button onclick="window.__snDir(1,-1,0)" class="p-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold">←</button>
+            <button onclick="window.__snDir(1,0,1)" class="p-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold">↓</button>
+            <button onclick="window.__snDir(1,1,0)" class="p-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold">→</button>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('snakeCanvas');
+      const ctx = canvas.getContext('2d');
+      const cell = canvas.width / GRID;
+
+      let s1 = [{ x: 4, y: 10 }, { x: 3, y: 10 }, { x: 2, y: 10 }];
+      let d1 = { x: 1, y: 0 }, nd1 = { x: 1, y: 0 };
+      let s2 = isDual ? [{ x: 15, y: 10 }, { x: 16, y: 10 }, { x: 17, y: 10 }] : [];
+      let d2 = { x: -1, y: 0 }, nd2 = { x: -1, y: 0 };
+      let food = spawnFood();
+      let over = false;
+      const speed = state.difficulty === 'easy' ? 145 : state.difficulty === 'hard' ? 88 : 115;
+
+      function spawnFood() {
+        while (true) {
+          const p = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
+          if (!s1.some(s => s.x === p.x && s.y === p.y) && !s2.some(s => s.x === p.x && s.y === p.y)) return p;
+        }
+      }
+
+      function botDir() {
+        const head = s2[0];
+        const options = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }]
+          .filter(o => !(o.x === -d2.x && o.y === -d2.y));
+        const safe = options.filter(o => {
+          const nx = head.x + o.x, ny = head.y + o.y;
+          if (nx < 0 || ny < 0 || nx >= GRID || ny >= GRID) return false;
+          if (s2.some(p => p.x === nx && p.y === ny)) return false;
+          if (s1.some(p => p.x === nx && p.y === ny)) return false;
+          return true;
+        });
+        const list = safe.length ? safe : options;
+        if (state.difficulty === 'easy' && Math.random() < 0.35) return list[Math.floor(Math.random() * list.length)];
+        list.sort((a, b) => {
+          const da = Math.abs(head.x + a.x - food.x) + Math.abs(head.y + a.y - food.y);
+          const db = Math.abs(head.x + b.x - food.x) + Math.abs(head.y + b.y - food.y);
+          return da - db;
+        });
+        return list[0];
+      }
+
+      function endSnake(msg, winner) {
+        over = true;
+        clearInterval(timer);
+        if (winner === 1) { sfx.win(); addScore('p1'); }
+        else if (winner === 2) { sfx.lose(); addScore('p2'); }
+        else sfx.draw();
+        saveRecord('snake', `${Math.max(s1.length - 3, 0)} pts`);
+        showResultModal(winner === 1 ? '🏆' : winner === 2 ? '🤖' : '💥', '¡Fin de la partida!', msg);
+      }
+
+      function step() {
+        if (over) return;
+        d1 = nd1;
+        const h1 = { x: s1[0].x + d1.x, y: s1[0].y + d1.y };
+        let h2 = null;
+        if (isDual) {
+          if (state.mode === 'bot') nd2 = botDir();
+          d2 = nd2;
+          h2 = { x: s2[0].x + d2.x, y: s2[0].y + d2.y };
+        }
+
+        const c1 = h1.x < 0 || h1.y < 0 || h1.x >= GRID || h1.y >= GRID || s1.some(p => p.x === h1.x && p.y === h1.y) || (isDual && s2.some(p => p.x === h1.x && p.y === h1.y));
+        const c2 = isDual && (h2.x < 0 || h2.y < 0 || h2.x >= GRID || h2.y >= GRID || s2.some(p => p.x === h2.x && p.y === h2.y) || s1.some(p => p.x === h2.x && p.y === h2.y));
+
+        if (c1 && c2) return endSnake('¡Ambos chocaron al mismo tiempo!', 0);
+        if (c1) return endSnake(isDual ? `Ganó ${state.mode === 'pvp' ? state.p2Name : 'Robot'}.` : `Puntaje: ${s1.length - 3}`, isDual ? 2 : 0);
+        if (c2) return endSnake(`¡Ganó ${state.p1Name}!`, 1);
+
+        s1.unshift(h1);
+        if (h1.x === food.x && h1.y === food.y) { sfx.score(); food = spawnFood(); }
+        else s1.pop();
+
+        if (isDual) {
+          s2.unshift(h2);
+          if (h2.x === food.x && h2.y === food.y) { sfx.score(); food = spawnFood(); }
+          else s2.pop();
+        }
+        draw();
+      }
+
+      function draw() {
+        ctx.fillStyle = '#070b18';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Cuadrícula sutil
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        for (let i = 0; i <= GRID; i++) {
+          ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, canvas.height); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(canvas.width, i * cell); ctx.stroke();
+        }
+
+        // Comida
+        ctx.fillStyle = '#f59e0b';
+        ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Snake 1
+        s1.forEach((p, i) => {
+          ctx.fillStyle = i === 0 ? '#00f5ff' : '#0891b2';
+          ctx.fillRect(p.x * cell + 2, p.y * cell + 2, cell - 4, cell - 4);
+        });
+
+        // Snake 2
+        if (isDual) {
+          s2.forEach((p, i) => {
+            ctx.fillStyle = i === 0 ? '#ff2e93' : '#be185d';
+            ctx.fillRect(p.x * cell + 2, p.y * cell + 2, cell - 4, cell - 4);
+          });
+        }
+        setTurnText(`${state.p1Name}: ${s1.length - 3}` + (isDual ? `  |  ${state.mode === 'pvp' ? state.p2Name : 'Robot'}: ${s2.length - 3}` : ''));
+      }
+
+      const onKey = (e) => {
+        const k = e.key.toLowerCase();
+        if (['arrowup','arrowdown','arrowleft','arrowright'].includes(k)) e.preventDefault();
+        if (k === 'w' && d1.y !== 1) nd1 = { x: 0, y: -1 };
+        if (k === 's' && d1.y !== -1) nd1 = { x: 0, y: 1 };
+        if (k === 'a' && d1.x !== 1) nd1 = { x: -1, y: 0 };
+        if (k === 'd' && d1.x !== -1) nd1 = { x: 1, y: 0 };
+        if (state.mode !== 'pvp') {
+          if (k === 'arrowup' && d1.y !== 1) nd1 = { x: 0, y: -1 };
+          if (k === 'arrowdown' && d1.y !== -1) nd1 = { x: 0, y: 1 };
+          if (k === 'arrowleft' && d1.x !== 1) nd1 = { x: -1, y: 0 };
+          if (k === 'arrowright' && d1.x !== -1) nd1 = { x: 1, y: 0 };
+        } else {
+          if (k === 'arrowup' && d2.y !== 1) nd2 = { x: 0, y: -1 };
+          if (k === 'arrowdown' && d2.y !== -1) nd2 = { x: 0, y: 1 };
+          if (k === 'arrowleft' && d2.x !== 1) nd2 = { x: -1, y: 0 };
+          if (k === 'arrowright' && d2.x !== -1) nd2 = { x: 1, y: 0 };
+        }
+      };
+
+      window.__snDir = (who, x, y) => {
+        if (who === 1 && !(d1.x === -x && d1.y === -y)) nd1 = { x, y };
+      };
+
+      window.addEventListener('keydown', onKey);
+      draw();
+      const timer = setInterval(step, speed);
+      state.cleanupFn = () => { clearInterval(timer); window.removeEventListener('keydown', onKey); delete window.__snDir; };
+    }
+
+    /* =====================================================================
+       4. PONG CYBER
+       ===================================================================== */
+    function initPong(container) {
+      container.innerHTML = `
+        <div class="w-full max-w-2xl flex flex-col items-center gap-3">
+          <canvas id="pongCanvas" width="640" height="380" class="w-full rounded-2xl bg-slate-950 border border-cyan-500/40 shadow-2xl"></canvas>
+          <div class="flex flex-wrap justify-between w-full text-xs text-slate-300 px-1">
+            <span><b class="text-cyan-400">${state.p1Name}:</b> W / S</span>
+            <span>Primero a 5 puntos gana</span>
+            <span><b class="text-pink-400">${state.mode === 'pvp' ? state.p2Name : 'Robot'}:</b> ${state.mode === 'pvp' ? 'Flechas ↑ / ↓' : 'IA'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 w-full sm:hidden">
+            <div class="flex gap-2">
+              <button onpointerdown="window.__pongKey('p1',-1)" onpointerup="window.__pongKey('p1',0)" onpointerleave="window.__pongKey('p1',0)" class="flex-1 py-3 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-bold">↑ J1</button>
+              <button onpointerdown="window.__pongKey('p1',1)" onpointerup="window.__pongKey('p1',0)" onpointerleave="window.__pongKey('p1',0)" class="flex-1 py-3 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-bold">↓ J1</button>
+            </div>
+            <div class="flex gap-2 ${state.mode === 'pvp' ? '' : 'opacity-30 pointer-events-none'}">
+              <button onpointerdown="window.__pongKey('p2',-1)" onpointerup="window.__pongKey('p2',0)" onpointerleave="window.__pongKey('p2',0)" class="flex-1 py-3 rounded-xl bg-pink-500/20 border border-pink-400/50 text-pink-200 font-bold">↑ J2</button>
+              <button onpointerdown="window.__pongKey('p2',1)" onpointerup="window.__pongKey('p2',0)" onpointerleave="window.__pongKey('p2',0)" class="flex-1 py-3 rounded-xl bg-pink-500/20 border border-pink-400/50 text-pink-200 font-bold">↓ J2</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('pongCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pH = 82, pW = 12;
+      let p1Y = H / 2 - pH / 2, p2Y = H / 2 - pH / 2;
+      let bx = W / 2, by = H / 2, vx = 4.6, vy = 3.2;
+      let s1 = 0, s2 = 0, over = false, rafId = null;
+      const keys = {};
+      const touch = { p1: 0, p2: 0 };
+
+      function resetBall(dir) {
+        bx = W / 2; by = H / 2;
+        vx = dir * 4.8; vy = (Math.random() * 4 - 2) || 2.5;
+      }
+
+      const aiSpeed = state.difficulty === 'easy' ? 2.6 : state.difficulty === 'hard' ? 5.2 : 3.8;
+
+      function loop() {
+        if (over) return;
+        const spd = 6.2;
+        if (keys['w'] || touch.p1 === -1) p1Y -= spd;
+        if (keys['s'] || touch.p1 === 1) p1Y += spd;
+        if (state.mode === 'pvp') {
+          if (keys['arrowup'] || touch.p2 === -1) p2Y -= spd;
+          if (keys['arrowdown'] || touch.p2 === 1) p2Y += spd;
+        } else {
+          const center = p2Y + pH / 2;
+          if (center < by - 8) p2Y += aiSpeed;
+          else if (center > by + 8) p2Y -= aiSpeed;
+        }
+        p1Y = Math.max(0, Math.min(H - pH, p1Y));
+        p2Y = Math.max(0, Math.min(H - pH, p2Y));
+
+        bx += vx; by += vy;
+        if (by < 8 || by > H - 8) { vy = -vy; sfx.hit(); }
+
+        if (bx - 8 < 20 + pW && by > p1Y && by < p1Y + pH && vx < 0) {
+          vx = -vx * 1.05; vy += (by - (p1Y + pH / 2)) * 0.08; sfx.hit();
+        }
+        if (bx + 8 > W - 20 - pW && by > p2Y && by < p2Y + pH && vx > 0) {
+          vx = -vx * 1.05; vy += (by - (p2Y + pH / 2)) * 0.08; sfx.hit();
+        }
+
+        if (bx < 0) { s2++; sfx.score(); resetBall(1); }
+        if (bx > W) { s1++; sfx.score(); resetBall(-1); }
+
+        setTurnText(`${state.p1Name}: ${s1}  —  ${state.mode === 'pvp' ? state.p2Name : 'Robot'}: ${s2}`);
+
+        if (s1 >= 5 || s2 >= 5) {
+          over = true;
+          if (s1 >= 5) { sfx.win(); addScore('p1'); showResultModal('🏆', `¡Ganó ${state.p1Name}!`, `Marcador final: ${s1} - ${s2}`); }
+          else { sfx.lose(); addScore('p2'); showResultModal('🤖', `¡Ganó ${state.mode === 'pvp' ? state.p2Name : 'Robot'}!`, `Marcador final: ${s1} - ${s2}`); }
+          return;
+        }
+
+        ctx.fillStyle = '#070b18'; ctx.fillRect(0, 0, W, H);
+        ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke(); ctx.setLineDash([]);
+
+        ctx.fillStyle = '#00f5ff'; ctx.fillRect(20, p1Y, pW, pH);
+        ctx.fillStyle = '#ff2e93'; ctx.fillRect(W - 20 - pW, p2Y, pW, pH);
+
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI * 2); ctx.fill();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      const kd = (e) => { const k = e.key.toLowerCase(); if (['arrowup','arrowdown'].includes(k)) e.preventDefault(); keys[k] = true; };
+      const ku = (e) => { keys[e.key.toLowerCase()] = false; };
+      window.__pongKey = (p, v) => { touch[p] = v; };
+      window.addEventListener('keydown', kd);
+      window.addEventListener('keyup', ku);
+      rafId = requestAnimationFrame(loop);
+      state.cleanupFn = () => { cancelAnimationFrame(rafId); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); delete window.__pongKey; };
+    }
+
+    /* =====================================================================
+       5. PIEDRA, PAPEL O TIJERA (con modo secreto en 2J)
+       ===================================================================== */
+    function initRPS(container) {
+      let bestOf = 3;
+      let target = 2;
+      let r1 = 0, r2 = 0;
+      let step = 'p1'; // 'p1' | 'p2'
+      let p1Pick = null;
+      const icons = { rock: '🪨', paper: '📄', scissors: '✂️' };
+      const names = { rock: 'Piedra', paper: 'Papel', scissors: 'Tijera' };
+
+      function render(statusMsg = '') {
+        const who = step === 'p1' ? state.p1Name : state.p2Name;
+        container.innerHTML = `
+          <div class="w-full max-w-md flex flex-col items-center gap-5 text-center">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-400">Formato:</span>
+              <button onclick="window.__rpsBest(3)" class="px-3 py-1 rounded-lg border font-bold ${bestOf === 3 ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">Al mejor de 3</button>
+              <button onclick="window.__rpsBest(5)" class="px-3 py-1 rounded-lg border font-bold ${bestOf === 5 ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">Al mejor de 5</button>
+            </div>
+            <div class="text-sm font-bold text-slate-300">Rondas: <span class="text-cyan-400">${r1}</span> - <span class="text-pink-400">${r2}</span></div>
+            <div class="px-4 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-cyan-200 min-h-[40px] flex items-center justify-center">
+              ${statusMsg || (state.mode === 'pvp' ? `Turno secreto de ${who}` : `Elegí tu jugada, ${state.p1Name}`)}
+            </div>
+            <div class="grid grid-cols-3 gap-3 w-full">
+              ${['rock','paper','scissors'].map(k => `
+                <button onclick="window.__rpsPick('${k}')" class="btn-neon py-6 rounded-2xl bg-slate-900/90 border border-slate-700 hover:border-cyan-400 flex flex-col items-center gap-2">
+                  <span class="text-4xl">${icons[k]}</span>
+                  <span class="text-xs font-bold text-slate-200">${names[k]}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        setTurnText(state.mode === 'pvp' ? `Elección oculta: ${who}` : `Elegí contra ${state.mode === 'solo' ? 'la suerte' : 'Robot'}`);
+      }
+
+      function resolve(c1, c2) {
+        let msg = `${icons[c1]} vs ${icons[c2]} — `;
+        if (c1 === c2) { sfx.draw(); msg += 'Empate en esta ronda.'; }
+        else if ((c1 === 'rock' && c2 === 'scissors') || (c1 === 'paper' && c2 === 'rock') || (c1 === 'scissors' && c2 === 'paper')) {
+          r1++; sfx.score(); msg += `¡Punto para ${state.p1Name}!`;
+        } else {
+          r2++; sfx.hit(); msg += `¡Punto para ${state.mode === 'pvp' ? state.p2Name : 'Robot'}!`;
+        }
+        if (r1 >= target || r2 >= target) {
+          if (r1 >= target) { sfx.win(); addScore('p1'); showResultModal('🏆', `¡Ganó ${state.p1Name}!`, `Serie: ${r1} - ${r2}`); }
+          else { sfx.lose(); addScore('p2'); showResultModal(state.mode === 'pvp' ? '🏆' : '🤖', `¡Ganó ${state.mode === 'pvp' ? state.p2Name : 'Robot'}!`, `Serie: ${r1} - ${r2}`); }
+          return;
+        }
+        step = 'p1'; p1Pick = null;
+        render(msg);
+      }
+
+      window.__rpsBest = (n) => { bestOf = n; target = Math.ceil(n / 2); r1 = 0; r2 = 0; step = 'p1'; p1Pick = null; render(); };
+      window.__rpsPick = (pick) => {
+        sfx.click();
+        if (state.mode === 'pvp') {
+          if (step === 'p1') { p1Pick = pick; step = 'p2'; render(`✅ ${state.p1Name} ya eligió (oculto). Ahora elige ${state.p2Name}.`); }
+          else resolve(p1Pick, pick);
+        } else {
+          const opts = ['rock', 'paper', 'scissors'];
+          resolve(pick, opts[Math.floor(Math.random() * 3)]);
+        }
+      };
+
+      render();
+      state.cleanupFn = () => { delete window.__rpsBest; delete window.__rpsPick; };
+    }
+
+    /* =====================================================================
+       6. MEMORIA (PAREJAS)
+       ===================================================================== */
+    function initMemory(container) {
+      const emojis = ['⚡','🚀','🎮','💎','🔥','🌟','👾','🎯'];
+      const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+      let flipped = [], matched = new Set(), turn = 1, p1 = 0, p2 = 0, moves = 0, locked = false;
+      const botMem = {};
+      let botTimer = null;
+
+      container.innerHTML = `<div id="memGrid" class="grid grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-md"></div>`;
+      const gridEl = document.getElementById('memGrid');
+
+      function render() {
+        gridEl.innerHTML = deck.map((em, i) => {
+          const show = flipped.includes(i) || matched.has(i);
+          return `<button onclick="window.__memFlip(${i})" class="aspect-square rounded-2xl border text-3xl sm:text-4xl flex items-center justify-center transition ${
+            matched.has(i) ? 'bg-emerald-500/20 border-emerald-400/60' : show ? 'bg-cyan-500/20 border-cyan-400' : 'bg-slate-900 border-slate-700 hover:border-cyan-400/60'
+          }">${show ? em : '?'}</button>`;
+        }).join('');
+        setTurnText(state.mode === 'solo'
+          ? `Movimientos: ${moves}  |  Parejas: ${matched.size / 2}/8`
+          : `Turno: ${turn === 1 ? state.p1Name : (state.mode === 'pvp' ? state.p2Name : 'Robot')}  (${p1} - ${p2})`
+        );
+      }
+
+      function checkFinish() {
+        if (matched.size === deck.length) {
+          if (state.mode === 'solo') {
+            sfx.win(); addScore('p1');
+            saveRecord('memory', `${moves} movs`);
+            showResultModal('🏆', '¡Completado!', `Encontraste todas las parejas en ${moves} movimientos.`);
+          } else if (p1 >= p2) {
+            sfx.win(); addScore('p1');
+            showResultModal('🏆', `¡Ganó ${state.p1Name}!`, `Parejas: ${p1} vs ${p2}`);
+          } else {
+            sfx.lose(); addScore('p2');
+            showResultModal('🤖', `¡Ganó ${state.mode === 'pvp' ? state.p2Name : 'Robot'}!`, `Parejas: ${p1} vs ${p2}`);
+          }
+          return true;
+        }
+        return false;
+      }
+
+      function flip(idx) {
+        if (locked || flipped.includes(idx) || matched.has(idx)) return;
+        sfx.move();
+        flipped.push(idx);
+        botMem[idx] = deck[idx];
+        render();
+
+        if (flipped.length === 2) {
+          locked = true;
+          moves++;
+          const [a, b] = flipped;
+          if (deck[a] === deck[b]) {
+            sfx.score();
+            matched.add(a); matched.add(b);
+            if (turn === 1) p1++; else p2++;
+            flipped = []; locked = false; render();
+            if (!checkFinish() && turn === 2 && state.mode === 'bot') botTimer = setTimeout(botTurn, 500);
+          } else {
+            botTimer = setTimeout(() => {
+              flipped = [];
+              if (state.mode !== 'solo') turn = turn === 1 ? 2 : 1;
+              locked = false; render();
+              if (turn === 2 && state.mode === 'bot') botTimer = setTimeout(botTurn, 450);
+            }, 680);
+          }
+        }
+      }
+
+      function botTurn() {
+        const avail = deck.map((_, i) => i).filter(i => !matched.has(i));
+        if (avail.length < 2) return;
+        // Buscar pareja recordada
+        let pair = null;
+        if (state.difficulty !== 'easy') {
+          for (let i = 0; i < avail.length; i++) {
+            for (let j = i + 1; j < avail.length; j++) {
+              if (botMem[avail[i]] && botMem[avail[i]] === botMem[avail[j]]) { pair = [avail[i], avail[j]]; break; }
+            }
+            if (pair) break;
+          }
+        }
+        if (pair) {
+          flip(pair[0]);
+          botTimer = setTimeout(() => flip(pair[1]), 400);
+        } else {
+          const i1 = avail[Math.floor(Math.random() * avail.length)];
+          const rest = avail.filter(x => x !== i1);
+          const i2 = rest[Math.floor(Math.random() * rest.length)];
+          flip(i1);
+          botTimer = setTimeout(() => flip(i2), 400);
+        }
+      }
+
+      window.__memFlip = (i) => { if (turn === 2 && state.mode === 'bot') return; flip(i); };
+      render();
+      state.cleanupFn = () => { clearTimeout(botTimer); delete window.__memFlip; };
+    }
+
+    /* =====================================================================
+       7. ADIVINA EL NÚMERO
+       ===================================================================== */
+    function initGuess(container) {
+      let secret = Math.floor(Math.random() * 100) + 1;
+      let attempts = 0;
+      let waitingSecret = state.mode === 'pvp';
+      let hint = 'Elegí un número entre 1 y 100';
+
+      function render() {
+        if (waitingSecret) {
+          container.innerHTML = `
+            <div class="w-full max-w-sm text-center space-y-4">
+              <div class="text-4xl">🔐</div>
+              <h3 class="font-display font-bold text-lg text-white">${state.p1Name}, ingresá el número secreto</h3>
+              <p class="text-xs text-slate-400">Está oculto para que ${state.p2Name} no pueda verlo (1 - 100).</p>
+              <input id="secInput" type="password" min="1" max="100" placeholder="Ej: 42" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-cyan-500/40 text-center text-white font-display text-xl focus:outline-none" />
+              <button onclick="window.__gSetSecret()" class="btn-neon w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-sm">Guardar y empezar</button>
+            </div>
+          `;
+          setTurnText(`Esperando número secreto de ${state.p1Name}`);
+          return;
+        }
+        container.innerHTML = `
+          <div class="w-full max-w-sm text-center space-y-4">
+            <div class="text-sm font-bold text-cyan-300 bg-slate-950/80 border border-slate-800 rounded-xl p-3">${hint}</div>
+            <p class="text-xs text-slate-400">Intentos: <b class="text-white">${attempts}</b></p>
+            <input id="gInput" type="number" min="1" max="100" placeholder="Tu número (1-100)" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-center text-white font-display text-2xl focus:outline-none focus:border-cyan-400" onkeydown="if(event.key==='Enter')window.__gTry()" />
+            <button onclick="window.__gTry()" class="btn-neon w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-sm">Probar número</button>
+          </div>
+        `;
+        setTurnText(state.mode === 'pvp' ? `Adivina: ${state.p2Name}` : `Adivina: ${state.p1Name}`);
+      }
+
+      window.__gSetSecret = () => {
+        const val = parseInt(document.getElementById('secInput').value, 10);
+        if (isNaN(val) || val < 1 || val > 100) return;
+        secret = val; waitingSecret = false; attempts = 0; hint = `${state.p2Name}, intentá adivinar (1 - 100)`; sfx.click(); render();
+      };
+
+      window.__gTry = () => {
+        const val = parseInt(document.getElementById('gInput').value, 10);
+        if (isNaN(val) || val < 1 || val > 100) return;
+        attempts++;
+        if (val === secret) {
+          sfx.win();
+          addScore(state.mode === 'pvp' ? 'p2' : 'p1');
+          saveRecord('guess', `${attempts} intentos`);
+          showResultModal('🎯', '¡Exacto!', `El número secreto era ${secret}. Lo lograste en ${attempts} intentos.`);
+          return;
+        }
+        sfx.move();
+        hint = val < secret ? `⬆️ El número secreto es MÁS ALTO que ${val}` : `⬇️ El número secreto es MÁS BAJO que ${val}`;
+        render();
+      };
+
+      render();
+      state.cleanupFn = () => { delete window.__gSetSecret; delete window.__gTry; };
+    }
+
+    /* =====================================================================
+       8. DAMAS CLÁSICAS (8x8 simplificado con capturas y coronación)
+       ===================================================================== */
+    function initCheckers(container) {
+      // 0 vacío, 1 J1 (cyan), 2 J1 dama, -1 J2/Bot (pink), -2 J2 dama
+      let board = Array.from({ length: 8 }, () => Array(8).fill(0));
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) board[r][c] = -1;
+      for (let r = 5; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) board[r][c] = 1;
+
+      let turn = 1; // 1 = J1, -1 = J2/Bot
+      let sel = null;
+      let over = false;
+      let botTimer = null;
+
+      container.innerHTML = `<div id="chkBoard" class="grid grid-cols-8 w-full max-w-md aspect-square rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl"></div>`;
+      const bEl = document.getElementById('chkBoard');
+
+      function getMoves(player) {
+        const moves = [];
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const p = board[r][c];
+            if (Math.sign(p) !== player) continue;
+            const dirs = Math.abs(p) === 2 ? [[1,1],[1,-1],[-1,1],[-1,-1]] : (player === 1 ? [[-1,1],[-1,-1]] : [[1,1],[1,-1]]);
+            for (const [dr, dc] of dirs) {
+              const r1 = r + dr, c1 = c + dc;
+              if (r1 >= 0 && r1 < 8 && c1 >= 0 && c1 < 8) {
+                if (board[r1][c1] === 0) moves.push({ r, c, nr: r1, nc: c1, cap: null });
+                else if (Math.sign(board[r1][c1]) === -player) {
+                  const r2 = r + dr * 2, c2 = c + dc * 2;
+                  if (r2 >= 0 && r2 < 8 && c2 >= 0 && c2 < 8 && board[r2][c2] === 0) {
+                    moves.push({ r, c, nr: r2, nc: c2, cap: [r1, c1] });
+                  }
+                }
+              }
+            }
+          }
+        }
+        return moves;
+      }
+
+      function applyMove(m) {
+        board[m.nr][m.nc] = board[m.r][m.c];
+        board[m.r][m.c] = 0;
+        if (m.cap) { board[m.cap[0]][m.cap[1]] = 0; sfx.score(); } else sfx.move();
+        if (board[m.nr][m.nc] === 1 && m.nr === 0) board[m.nr][m.nc] = 2;
+        if (board[m.nr][m.nc] === -1 && m.nr === 7) board[m.nr][m.nc] = -2;
+        sel = null;
+        turn = -turn;
+
+        const nextMoves = getMoves(turn);
+        if (!nextMoves.length) {
+          over = true;
+          const winner = -turn;
+          if (winner === 1) { sfx.win(); addScore('p1'); showResultModal('🏆', `¡Ganó ${state.p1Name}!`, 'El oponente se quedó sin movimientos.'); }
+          else { sfx.lose(); addScore('p2'); showResultModal('🤖', `¡Ganó ${state.mode === 'pvp' ? state.p2Name : 'Robot'}!`, 'Sin movimientos disponibles.'); }
+          render();
+          return;
+        }
+        render();
+        if (turn === -1 && state.mode !== 'pvp') {
+          botTimer = setTimeout(() => {
+            const caps = nextMoves.filter(x => x.cap);
+            const pool = caps.length ? caps : nextMoves;
+            applyMove(pool[Math.floor(Math.random() * pool.length)]);
+          }, 420);
+        }
+      }
+
+      function render() {
+        let html = '';
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const dark = (r + c) % 2 === 1;
+            const p = board[r][c];
+            const isSel = sel && sel[0] === r && sel[1] === c;
+            const piece = p !== 0 ? `<div class="w-[76%] h-[76%] rounded-full flex items-center justify-center text-xs font-black border-2 ${
+              p > 0 ? 'bg-cyan-500 border-cyan-200 text-slate-950' : 'bg-pink-500 border-pink-200 text-slate-950'
+            }">${Math.abs(p) === 2 ? '♛' : ''}</div>` : '';
+            html += `<button onclick="window.__chkClick(${r},${c})" class="aspect-square flex items-center justify-center ${
+              dark ? 'bg-slate-900' : 'bg-slate-700/60'
+            } ${isSel ? 'ring-2 ring-inset ring-amber-400' : ''}">${piece}</button>`;
+          }
+        }
+        bEl.innerHTML = html;
+        setTurnText(`Turno: ${turn === 1 ? state.p1Name : (state.mode === 'pvp' ? state.p2Name : 'Robot')}`);
+      }
+
+      window.__chkClick = (r, c) => {
+        if (over || (turn === -1 && state.mode !== 'pvp')) return;
+        const p = board[r][c];
+        if (Math.sign(p) === turn) { sel = [r, c]; render(); return; }
+        if (sel) {
+          const m = getMoves(turn).find(x => x.r === sel[0] && x.c === sel[1] && x.nr === r && x.nc === c);
+          if (m) applyMove(m);
+        }
+      };
+
+      render();
+      state.cleanupFn = () => { clearTimeout(botTimer); delete window.__chkClick; };
+    }
+
+    /* =====================================================================
+       9. REACCIÓN RÁPIDA (REFLEJOS)
+       ===================================================================== */
+    function initReaction(container) {
+      let phase = 'idle'; // 'idle' | 'wait' | 'go' | 'done'
+      let startTime = 0, timer = null, botTimer = null;
+
+      function render(bg = 'bg-slate-900', title = 'Listo para empezar', sub = 'Tocá "Iniciar" y esperá a que se ponga VERDE.') {
+        container.innerHTML = `
+          <div class="w-full max-w-xl flex flex-col items-center gap-4">
+            <div class="w-full min-h-[260px] rounded-3xl ${bg} border-2 border-white/15 flex flex-col items-center justify-center p-6 text-center transition-colors duration-150">
+              <h3 class="font-display text-2xl sm:text-3xl font-black text-white">${title}</h3>
+              <p class="text-sm text-white/85 mt-2">${sub}</p>
+            </div>
+            ${phase === 'idle' ? `<button onclick="window.__rxStart()" class="btn-neon px-8 py-3 rounded-xl bg-cyan-500 text-slate-950 font-extrabold">Iniciar Ronda</button>` : ''}
+            <div class="grid grid-cols-1 ${state.mode === 'pvp' ? 'sm:grid-cols-2' : ''} gap-3 w-full">
+              <button onclick="window.__rxPress(1)" class="btn-neon py-5 rounded-2xl bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-display font-bold text-lg">${state.p1Name} (Tecla A)</button>
+              ${state.mode === 'pvp' ? `<button onclick="window.__rxPress(2)" class="btn-neon py-5 rounded-2xl bg-pink-500/20 border border-pink-400 text-pink-200 font-display font-bold text-lg">${state.p2Name} (Tecla L)</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      window.__rxStart = () => {
+        phase = 'wait';
+        render('bg-rose-700', 'ESPERÁ...', 'No presiones todavía');
+        setTurnText('¡Atentos al verde!');
+        const delay = 1400 + Math.random() * 2800;
+        timer = setTimeout(() => {
+          phase = 'go';
+          startTime = performance.now();
+          sfx.go();
+          render('bg-emerald-600', '¡AHORA!', '¡Presioná ya!');
+          if (state.mode === 'bot') {
+            const bt = state.difficulty === 'easy' ? 480 : state.difficulty === 'hard' ? 230 : 340;
+            botTimer = setTimeout(() => {
+              if (phase === 'go') { phase = 'done'; sfx.lose(); addScore('p2'); showResultModal('🤖', '¡Ganó el Robot!', `Reaccionó en ${bt} ms.`); }
+            }, bt);
+          }
+        }, delay);
+      };
+
+      window.__rxPress = (who) => {
+        if (phase === 'wait') {
+          clearTimeout(timer); clearTimeout(botTimer); phase = 'done'; sfx.lose();
+          showResultModal('⚠️', '¡Muy pronto!', `${who === 1 ? state.p1Name : state.p2Name} presionó antes del verde.`);
+        } else if (phase === 'go') {
+          clearTimeout(botTimer); phase = 'done';
+          const ms = Math.round(performance.now() - startTime);
+          sfx.win(); addScore(who === 1 ? 'p1' : 'p2');
+          saveRecord('reaction', `${ms} ms`);
+          showResultModal('⚡', `¡Ganó ${who === 1 ? state.p1Name : state.p2Name}!`, `Tiempo de reacción: ${ms} ms`);
+        }
+      };
+
+      const onKey = (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'a') window.__rxPress(1);
+        if (k === 'l' && state.mode === 'pvp') window.__rxPress(2);
+      };
+      window.addEventListener('keydown', onKey);
+      render();
+      state.cleanupFn = () => { clearTimeout(timer); clearTimeout(botTimer); window.removeEventListener('keydown', onKey); delete window.__rxStart; delete window.__rxPress; };
+    }
+
+    /* =====================================================================
+       10. CARRERA DE CLICS / TECLAS
+       ===================================================================== */
+    function initClickRace(container) {
+      const GOAL = 30;
+      let p1 = 0, p2 = 0, over = false;
+      const botRate = state.difficulty === 'easy' ? 260 : state.difficulty === 'hard' ? 145 : 200;
+
+      container.innerHTML = `
+        <div class="w-full max-w-xl flex flex-col gap-5">
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold"><span class="text-cyan-400">${state.p1Name}</span><span id="crP1Txt">0 / ${GOAL}</span></div>
+            <div class="w-full h-7 rounded-full bg-slate-950 border border-slate-700 overflow-hidden p-1">
+              <div id="crBar1" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-75" style="width:0%"></div>
+            </div>
+          </div>
+          ${state.mode !== 'solo' ? `
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold"><span class="text-pink-400">${state.mode === 'pvp' ? state.p2Name : 'Robot'}</span><span id="crP2Txt">0 / ${GOAL}</span></div>
+            <div class="w-full h-7 rounded-full bg-slate-950 border border-slate-700 overflow-hidden p-1">
+              <div id="crBar2" class="h-full rounded-full bg-gradient-to-r from-pink-400 to-rose-500 transition-all duration-75" style="width:0%"></div>
+            </div>
+          </div>` : ''}
+          <div class="grid grid-cols-1 ${state.mode === 'pvp' ? 'sm:grid-cols-2' : ''} gap-3 pt-2">
+            <button onclick="window.__crTap(1)" class="btn-neon py-6 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-display font-extrabold text-lg">TAP ${state.p1Name} (Q)</button>
+            ${state.mode === 'pvp' ? `<button onclick="window.__crTap(2)" class="btn-neon py-6 rounded-2xl bg-pink-500/20 border-2 border-pink-400 text-pink-200 font-display font-extrabold text-lg">TAP ${state.p2Name} (P)</button>` : ''}
+          </div>
+        </div>
+      `;
+
+      function update() {
+        document.getElementById('crBar1').style.width = `${Math.min(100, (p1 / GOAL) * 100)}%`;
+        document.getElementById('crP1Txt').textContent = `${p1} / ${GOAL}`;
+        if (state.mode !== 'solo') {
+          document.getElementById('crBar2').style.width = `${Math.min(100, (p2 / GOAL) * 100)}%`;
+          document.getElementById('crP2Txt').textContent = `${p2} / ${GOAL}`;
+        }
+        if (p1 >= GOAL || p2 >= GOAL) {
+          over = true;
+          clearInterval(botTimer);
+          if (p1 >= GOAL) { sfx.win(); addScore('p1'); saveRecord('clickrace', 'Victoria'); showResultModal('🏁', `¡Ganó ${state.p1Name}!`, `Llegaste primero a ${GOAL} toques.`); }
+          else { sfx.lose(); addScore('p2'); showResultModal('🤖', `¡Ganó ${state.mode === 'pvp' ? state.p2Name : 'Robot'}!`, `Completó los ${GOAL} toques primero.`); }
+        }
+      }
+
+      window.__crTap = (who) => {
+        if (over) return;
+        sfx.click();
+        if (who === 1) p1++; else p2++;
+        update();
+      };
+
+      const onKey = (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'q') window.__crTap(1);
+        if (k === 'p' && state.mode === 'pvp') window.__crTap(2);
+      };
+
+      const botTimer = state.mode === 'bot' ? setInterval(() => { if (!over) { p2++; update(); } }, botRate) : null;
+      window.addEventListener('keydown', onKey);
+      setTurnText(`¡Primero a ${GOAL} toques gana!`);
+      state.cleanupFn = () => { clearInterval(botTimer); window.removeEventListener('keydown', onKey); delete window.__crTap; };
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      document.getElementById('p1NameInput').value = state.p1Name;
+      document.getElementById('p2NameInput').value = state.p2Name;
+      updateMuteUI();
+      syncModeButtons();
+      renderCategories();
+      renderHubGrid();
+    });
+  </script>
+
+</body></html>
